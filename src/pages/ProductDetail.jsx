@@ -22,10 +22,10 @@ export default function ProductDetail() {
                 <img src={product.images[0]} alt={product.name} />
                 <h1>{product.name}</h1>
                 <p>{product.description}</p>
-                <p>Rs. {formatPrice(product.price)}</p>
-                {product.inStock ? (
-                    <p>In Stock</p>
-                ):(<p>Out of Stock</p>)}
+                <p>Rs.{formatPrice(product.price)}</p>
+                {product.inStock ? 
+                    (<p>In Stock</p>):(<p>Out of Stock</p>)
+                }
             </article>
         </div>
     )
