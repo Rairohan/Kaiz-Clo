@@ -26,6 +26,15 @@ export default function ProductDetail() {
                 {product.inStock ? 
                     (<p>In Stock</p>):(<p>Out of Stock</p>)
                 }
+                {
+                    product.sizes.map((size)=>{
+                        return(
+                            <span key={size} className="inline-block bg-red-200 text-black text-xs font-bold mr-2 mb-2 px-2 py-1">
+                                {size}
+                            </span>
+                        )
+                    })
+                }
             </article>
         </div>
     )
