@@ -25,6 +25,15 @@ export default function ProductCard({ product }) {
         <p className="mt-1 line-clamp-2 text-xs text-stone-500">
           {product.description}
         </p>
+        <p>
+          {product.sizes.map((size)=>{
+            return(
+              <span key={size} className="inline-block bg-red-100 text-stone-800 text-xs font-bold mr-2 mb-2 px-2 py-1">
+                {size}
+              </span>
+            )
+          })}
+        </p>
       </div>
     </article>
     </Link>
