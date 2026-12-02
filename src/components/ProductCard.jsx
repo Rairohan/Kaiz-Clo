@@ -1,7 +1,9 @@
 import { formatPrice } from '../libs/formatPrice'
+import { Link } from 'react-router'
 
 export default function ProductCard({ product }) {
   return (
+    <Link to ={`/product/${product.id}`}>
     <article className="overflow-hidden rounded-lg border border-stone-200 bg-white">
       <div className="relative">
         <img
@@ -25,5 +27,6 @@ export default function ProductCard({ product }) {
         </p>
       </div>
     </article>
+    </Link>
   )
 }
