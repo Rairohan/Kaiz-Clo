@@ -1,4 +1,4 @@
-import { defineType, defineField } from 'sanity'
+import {defineType, defineField} from 'sanity'
 
 export const product = defineType({
   name: 'product',
@@ -15,7 +15,7 @@ export const product = defineType({
       name: 'slug',
       title: 'Slug',
       type: 'slug',
-      options: { source: 'name' }, // "Generate" button builds it from the name field
+      options: {source: 'name'}, // "Generate" button builds it from the name field
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -33,21 +33,21 @@ export const product = defineType({
       name: 'images',
       title: 'Images',
       type: 'array',
-      of: [{ type: 'image', options: { hotspot: true } }], // hotspot = pick the crop focus
+      of: [{type: 'image', options: {hotspot: true}}], // hotspot = pick the crop focus
       validation: (rule) => rule.required().min(1),
     }),
     defineField({
       name: 'category',
       title: 'Category',
       type: 'string',
-      options: { list: ['tees', 'hoodies', 'pants'] }, // dropdown, so no typos
+      options: {list: ['tees', 'hoodies', 'pants']}, // dropdown, so no typos
     }),
     defineField({
       name: 'sizes',
       title: 'Sizes',
       type: 'array',
-      of: [{ type: 'string' }],
-      options: { layout: 'tags' },
+      of: [{type: 'string'}],
+      options: {layout: 'tags'},
     }),
     defineField({
       name: 'inStock',
@@ -64,6 +64,6 @@ export const product = defineType({
   ],
   // what each product looks like in the Studio list
   preview: {
-    select: { title: 'name', subtitle: 'category', media: 'images.0' },
+    select: {title: 'name', subtitle: 'category', media: 'images.0'},
   },
 })
